@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Galaxy | LearnQuest</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .ide-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            height: calc(100vh - 200px);
+        }
+
+        .ide-editor {
+            background: #000;
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: #50fa7b;
+            font-family: 'Courier New', monospace;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+        }
+
+        .ide-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .challenge-info {
+            padding: 1.5rem;
+        }
+
+        .output-console {
+            background: #111;
+            border-radius: 12px;
+            padding: 1rem;
+            flex-grow: 1;
+            font-family: monospace;
+            color: var(--text-muted);
+        }
+
+        .code-line {
+            display: block;
+        }
+
+        .keyword {
+            color: #ff79c6;
+        }
+
+        .function {
+            color: #8be9fd;
+        }
+
+        .string {
+            color: #f1fa8c;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="index.html" class="logo">LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="school.html">School</a></li>
+            <li><a href="coding.html" class="active">Coding</a></li>
+            <li><a href="exams.html">Exams</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+        </ul>
+        <div class="user-actions">
+            <span class="btn-primary" style="padding: 0.25rem 0.75rem; border-radius: 8px; font-size: 0.75rem;">RANK
+                #42</span>
+        </div>
+    </nav>
+
+    <main style="margin-top: var(--header-height); padding: 40px 0;">
+        <div class="container">
+            <div class="ide-container">
+                <div class="ide-sidebar">
+                    <div class="glass-card challenge-info">
+                        <h3>Boss Battle: String Reverse</h3>
+                        <p style="color: var(--text-muted); margin: 0.5rem 0 1rem;">Write a function
+                            <code>reverse(str)</code> that returns the string flipped.</p>
+                        <ul style="color: var(--text-muted); font-size: 0.875rem; padding-left: 1.5rem;">
+                            <li>O(n) complexity required</li>
+                            <li>No built-in reverse() allowed</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card output-console">
+                        <p style="font-size: 0.75rem; text-transform: uppercase;">Console Output</p>
+                        <div id="logs" style="margin-top: 0.5rem;">
+                            > Waiting for submission...
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; justify-content: center;">Compile &
+                        Test</button>
+                </div>
+
+                <div class="ide-editor">
+                    <span class="code-line"><span class="keyword">function</span> <span
+                            class="function">reverse</span>(str) {</span>
+                    <span class="code-line">&nbsp;&nbsp;<span class="keyword">let</span> result = <span
+                            class="string">""</span>;</span>
+                    <span class="code-line">&nbsp;&nbsp;<span class="keyword">for</span> (<span
+                            class="keyword">let</span> i = str.length - 1; i >= 0; i--) {</span>
+                    <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;result += str[i];</span>
+                    <span class="code-line">&nbsp;&nbsp;}</span>
+                    <span class="code-line">&nbsp;&nbsp;<span class="keyword">return</span> result;</span>
+                    <span class="code-line">}</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

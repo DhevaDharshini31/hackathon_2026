@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Mode – LearnQuest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .game-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .game-tab {
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .game-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .game-tab:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Speed Race */
+        .speed-equation {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 2rem 0;
+            color: white;
+        }
+
+        .speed-input {
+            width: 120px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .speed-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .speed-stats {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .speed-stat {
+            text-align: center;
+        }
+
+        .speed-stat .val {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .speed-stat .lbl {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+        }
+
+        /* Number Sort */
+        .sort-container {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .sort-bubble {
+            width: 64px;
+            height: 64px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 900;
+            cursor: grab;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: white;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .sort-bubble:hover {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .sort-bubble.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+            box-shadow: 0 0 16px var(--primary-glow);
+        }
+
+        .sort-bubble.correct-pos {
+            border-color: var(--success);
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .sort-bubble.wrong-pos {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+            animation: shake 0.4s ease;
+        }
+
+        .sort-target {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .sort-slot {
+            width: 50px;
+            height: 50px;
+            border-radius: 0.75rem;
+            border: 2px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .sort-slot.filled {
+            border-style: solid;
+            border-color: var(--success);
+            background: rgba(34, 197, 94, 0.08);
+        }
+
+        @keyframes shake {
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">🎮 LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="school.html" class="active">School</a></li>
+            <li><a href="coding.html">Coding</a></li>
+            <li><a href="exam.html">Exams</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <div class="container" style="max-width: 800px;">
+            <div class="quiz-header">
+                <div
+                    style="display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(99,102,241,0.1); color: var(--primary); font-weight: 700; font-size: 0.75rem; margin-bottom: 0.5rem;">
+                    🏰 SCHOOL MODE</div>
+                <h1>Math Kingdom</h1>
+                <p>Choose a game mode and start earning XP!</p>
+            </div>
+
+            <div class="game-tabs">
+                <button class="game-tab active" onclick="switchGame('quiz')">📝 Quiz</button>
+                <button class="game-tab" onclick="switchGame('speed')">⚡ Speed Race</button>
+                <button class="game-tab" onclick="switchGame('sort')">🔢 Number Sort</button>
+            </div>
+
+            <!-- GAME 1: MCQ Quiz -->
+            <div id="game-quiz">
+                <div id="aiLoader" class="glass"
+                    style="padding: 2rem; border-radius: 1.5rem; text-align: center; margin-bottom: 1.5rem;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🤖</div>
+                    <p style="font-weight: 700; color: var(--primary);">AI is generating fresh questions...</p>
+                    <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.5rem;">Powered by Groq LLaMA</p>
+                </div>
+                <div id="quizContainer"></div>
+                <div id="quizResults" class="hidden">
+                    <div class="results-card glass">
+                        <div class="result-emoji" id="qResultEmoji">🎉</div>
+                        <h2 id="qResultTitle">Victory!</h2>
+                        <p class="score-text" id="qScoreText"></p>
+                        <div class="xp-earned" id="qXpEarned">⚡ +0 XP</div>
+                        <div id="qBadgeContainer"></div>
+                        <div class="results-buttons">
+                            <a href="school.html" class="btn btn-outline">Play Again</a>
+                            <a href="dashboard.html" class="btn btn-primary">Dashboard →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 2: Speed Race -->
+            <div id="game-speed" class="hidden">
+                <div class="glass" style="padding: 2.5rem; border-radius: 1.5rem; text-align: center;">
+                    <div class="speed-stats">
+                        <div class="speed-stat">
+                            <div class="val" id="speedScore">0</div>
+                            <div class="lbl">Score</div>
+                        </div>
+                        <div class="speed-stat">
+                            <div class="val" id="speedTimer">30</div>
+                            <div class="lbl">Seconds</div>
+                        </div>
+                        <div class="speed-stat">
+                            <div class="val" id="speedStreak">0</div>
+                            <div class="lbl">Streak</div>
+                        </div>
+                    </div>
+                    <div class="speed-equation" id="speedEquation">? + ? = ?</div>
+                    <div style="margin: 1.5rem 0;">
+                        <input type="number" class="speed-input" id="speedAnswer" placeholder="?" autofocus>
+                    </div>
+                    <p style="color: var(--text-dim); font-size: 0.85rem;" id="speedMsg">Press Enter to answer. Solve as
+                        many as you can!</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" id="speedStartBtn"
+                        onclick="startSpeedRace()">Start Race ⚡</button>
+                </div>
+                <div id="speedResults" class="hidden" style="margin-top: 1.5rem;">
+                    <div class="results-card glass">
+                        <div class="result-emoji">🏎️</div>
+                        <h2>Race Over!</h2>
+                        <p class="score-text" id="speedResultText"></p>
+                        <div class="xp-earned" id="speedXpEarned">⚡ +0 XP</div>
+                        <div class="results-buttons">
+                            <a href="school.html" class="btn btn-outline">Race Again</a>
+                            <a href="dashboard.html" class="btn btn-primary">Dashboard →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 3: Number Sort -->
+            <div id="game-sort" class="hidden">
+                <div class="glass" style="padding: 2.5rem; border-radius: 1.5rem; text-align: center;">
+                    <h3 style="font-weight: 800; margin-bottom: 0.5rem;">Sort the Numbers! 🔢</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Click numbers in
+                        order from <strong>smallest to largest</strong></p>
+                    <div class="sort-target" id="sortTarget"></div>
+                    <div class="sort-container" id="sortContainer"></div>
+                    <p style="color: var(--text-dim); font-size: 0.8rem; margin-top: 1rem;" id="sortMsg">Round 1 of 5
+                    </p>
+                </div>
+                <div id="sortResults" class="hidden" style="margin-top: 1.5rem;">
+                    <div class="results-card glass">
+                        <div class="result-emoji">🧮</div>
+                        <h2>Sorting Complete!</h2>
+                        <p class="score-text" id="sortResultText"></p>
+                        <div class="xp-earned" id="sortXpEarned">⚡ +0 XP</div>
+                        <div class="results-buttons">
+                            <a href="school.html" class="btn btn-outline">Play Again</a>
+                            <a href="dashboard.html" class="btn btn-primary">Dashboard →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">© 2026 LearnQuest</footer>
+
+    <script>
+        function switchGame(game) {
+            document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('game-quiz').classList.add('hidden');
+            document.getElementById('game-speed').classList.add('hidden');
+            document.getElementById('game-sort').classList.add('hidden');
+            document.getElementById('game-' + game).classList.remove('hidden');
+        }
+
+        function awardXP(xp, badge) {
+            const totalXP = parseInt(localStorage.getItem('xp') || '0') + xp;
+            localStorage.setItem('xp', totalXP);
+            localStorage.setItem('level', Math.floor(totalXP / 50) + 1);
+            const username = localStorage.getItem('username');
+            if (username) {
+                fetch('/update-xp', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, xp, badge })
+                }).catch(() => { });
+            }
+            if (badge) {
+                const badges = JSON.parse(localStorage.getItem('badges') || '[]');
+                if (!badges.includes(badge)) { badges.push(badge); localStorage.setItem('badges', JSON.stringify(badges)); }
+            }
+        }
+
+        // ============= QUIZ (AI-Powered) =============
+        const fallbackQuestions = [
+            { q: 'What is 12 × 8?', options: ['86', '96', '106', '76'], answer: '96' },
+            { q: 'Solve: x + 15 = 42', options: ['37', '27', '17', '57'], answer: '27' },
+            { q: 'Square root of 144?', options: ['14', '11', '12', '13'], answer: '12' },
+            { q: 'If 3x = 27, x = ?', options: ['7', '8', '9', '10'], answer: '9' },
+            { q: '15% of 200?', options: ['25', '30', '35', '20'], answer: '30' },
+        ];
+        let quizQuestions = [];
+        let qScore = 0, qAnswered = 0;
+
+        async function initQuiz() {
+            try {
+                const res = await fetch('/api/generate-questions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ category: 'school', count: 5, difficulty: 'medium' })
+                });
+                const data = await res.json();
+                if (data.questions && data.questions.length > 0) {
+                    quizQuestions = data.questions;
+                } else {
+                    quizQuestions = fallbackQuestions;
+                }
+            } catch {
+                quizQuestions = fallbackQuestions;
+            }
+            document.getElementById('aiLoader').classList.add('hidden');
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            document.getElementById('quizContainer').innerHTML = quizQuestions.map((q, i) => `
+        <div class="quiz-card glass" id="qcard-${i}">
+          <div class="question-number">Question ${i + 1} / ${quizQuestions.length}</div>
+          <div class="question-text">${q.q}</div>
+          <div class="options-grid">${q.options.map(o => `<button class="option-btn" onclick="quizAnswer(${i},this)">${o}</button>`).join('')}</div>
+        </div>`).join('');
+        }
+        function quizAnswer(i, btn) {
+            const sel = btn.textContent;
+            const btns = document.getElementById('qcard-' + i).querySelectorAll('.option-btn');
+            btns.forEach(b => { b.classList.add('disabled'); if (b.textContent === quizQuestions[i].answer) b.classList.add('correct'); });
+            if (sel === quizQuestions[i].answer) { btn.classList.add('correct'); qScore++; } else btn.classList.add('wrong');
+            qAnswered++;
+            if (qAnswered === quizQuestions.length) setTimeout(() => {
+                const xp = qScore * 10;
+                awardXP(xp, qScore >= 4 ? 'Math Champion' : null);
+                document.getElementById('quizContainer').classList.add('hidden');
+                document.getElementById('quizResults').classList.remove('hidden');
+                document.getElementById('qScoreText').textContent = `You scored ${qScore}/${quizQuestions.length}`;
+                document.getElementById('qXpEarned').textContent = `⚡ +${xp} XP`;
+                document.getElementById('qResultEmoji').textContent = qScore >= 4 ? '🏆' : qScore >= 3 ? '🎉' : '💪';
+                document.getElementById('qResultTitle').textContent = qScore >= 4 ? 'Excellent!' : qScore >= 3 ? 'Well Done!' : 'Keep Trying!';
+                if (qScore >= 4) document.getElementById('qBadgeContainer').innerHTML = '<div class="badge-unlock">🏅 Badge: Math Champion!</div>';
+            }, 800);
+        }
+        initQuiz();
+
+        // ============= SPEED RACE =============
+        let speedActive = false, speedTimer, speedSec = 30, speedScore = 0, speedStreak = 0, speedA, speedB;
+
+        function genEquation() {
+            speedA = Math.floor(Math.random() * 20) + 1;
+            speedB = Math.floor(Math.random() * 20) + 1;
+            const ops = ['+', '-', '×'];
+            const op = ops[Math.floor(Math.random() * ops.length)];
+            let answer;
+            if (op === '+') answer = speedA + speedB;
+            else if (op === '-') { if (speedA < speedB) [speedA, speedB] = [speedB, speedA]; answer = speedA - speedB; }
+            else { speedA = Math.floor(Math.random() * 12) + 1; speedB = Math.floor(Math.random() * 12) + 1; answer = speedA * speedB; }
+            document.getElementById('speedEquation').textContent = `${speedA} ${op} ${speedB} = ?`;
+            return answer;
+        }
+        let currentSpeedAnswer;
+
+        function startSpeedRace() {
+            speedActive = true; speedScore = 0; speedStreak = 0; speedSec = 30;
+            document.getElementById('speedStartBtn').classList.add('hidden');
+            document.getElementById('speedResults').classList.add('hidden');
+            document.getElementById('speedScore').textContent = '0';
+            document.getElementById('speedStreak').textContent = '0';
+            document.getElementById('speedTimer').textContent = '30';
+            currentSpeedAnswer = genEquation();
+            document.getElementById('speedAnswer').value = '';
+            document.getElementById('speedAnswer').focus();
+            speedTimer = setInterval(() => {
+                speedSec--;
+                document.getElementById('speedTimer').textContent = speedSec;
+                if (speedSec <= 0) { clearInterval(speedTimer); endSpeedRace(); }
+            }, 1000);
+        }
+
+        document.getElementById('speedAnswer').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && speedActive) {
+                const val = parseInt(document.getElementById('speedAnswer').value);
+                if (val === currentSpeedAnswer) {
+                    speedScore++; speedStreak++;
+                    document.getElementById('speedMsg').textContent = '✅ Correct! +10 XP';
+                    document.getElementById('speedMsg').style.color = 'var(--success)';
+                } else {
+                    speedStreak = 0;
+                    document.getElementById('speedMsg').textContent = `❌ It was ${currentSpeedAnswer}`;
+                    document.getElementById('speedMsg').style.color = 'var(--danger)';
+                }
+                document.getElementById('speedScore').textContent = speedScore;
+                document.getElementById('speedStreak').textContent = speedStreak;
+                document.getElementById('speedAnswer').value = '';
+                currentSpeedAnswer = genEquation();
+            }
+        });
+
+        function endSpeedRace() {
+            speedActive = false;
+            const xp = speedScore * 10;
+            awardXP(xp, speedScore >= 10 ? 'Speed Demon' : null);
+            document.getElementById('speedResults').classList.remove('hidden');
+            document.getElementById('speedResultText').textContent = `You solved ${speedScore} equations in 30 seconds!`;
+            document.getElementById('speedXpEarned').textContent = `⚡ +${xp} XP`;
+            document.getElementById('speedStartBtn').classList.remove('hidden');
+            document.getElementById('speedStartBtn').textContent = 'Race Again ⚡';
+        }
+
+        // ============= NUMBER SORT =============
+        let sortRound = 0, sortScore = 0, sortPicked = [], sortNums = [];
+        const totalSortRounds = 5;
+
+        function genSortRound() {
+            sortPicked = [];
+            const count = 5 + sortRound;
+            sortNums = [];
+            while (sortNums.length < Math.min(count, 8)) {
+                const n = Math.floor(Math.random() * 99) + 1;
+                if (!sortNums.includes(n)) sortNums.push(n);
+            }
+            const sorted = [...sortNums].sort((a, b) => a - b);
+            // Shuffle for display
+            for (let i = sortNums.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[sortNums[i], sortNums[j]] = [sortNums[j], sortNums[i]]; }
+
+            document.getElementById('sortTarget').innerHTML = sorted.map((_, i) => `<div class="sort-slot" id="slot-${i}">${i + 1}</div>`).join('');
+            document.getElementById('sortContainer').innerHTML = sortNums.map(n => `<div class="sort-bubble" onclick="pickNumber(${n}, this)">${n}</div>`).join('');
+            document.getElementById('sortMsg').textContent = `Round ${sortRound + 1} of ${totalSortRounds}`;
+            window._sortedAnswer = sorted;
+        }
+
+        function pickNumber(num, el) {
+            const expected = window._sortedAnswer[sortPicked.length];
+            if (num === expected) {
+                el.classList.add('correct-pos');
+                el.style.pointerEvents = 'none';
+                const slot = document.getElementById('slot-' + sortPicked.length);
+                slot.textContent = num;
+                slot.classList.add('filled');
+                sortPicked.push(num);
+                if (sortPicked.length === window._sortedAnswer.length) {
+                    sortScore++;
+                    sortRound++;
+                    if (sortRound < totalSortRounds) setTimeout(genSortRound, 600);
+                    else setTimeout(endSort, 600);
+                }
+            } else {
+                el.classList.add('wrong-pos');
+                setTimeout(() => el.classList.remove('wrong-pos'), 400);
+            }
+        }
+
+        function endSort() {
+            const xp = sortScore * 10;
+            awardXP(xp, sortScore >= 4 ? 'Number Ninja' : null);
+            document.querySelector('#game-sort > .glass').classList.add('hidden');
+            document.getElementById('sortResults').classList.remove('hidden');
+            document.getElementById('sortResultText').textContent = `You sorted ${sortScore}/${totalSortRounds} rounds correctly!`;
+            document.getElementById('sortXpEarned').textContent = `⚡ +${xp} XP`;
+        }
+
+        genSortRound();
+    </script>
+
+</body>
+
+</html>

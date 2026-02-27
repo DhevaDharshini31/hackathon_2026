@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – LearnQuest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">🎮 LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="login-page">
+        <div class="login-card glass">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+            <h2>Welcome Back, Questor</h2>
+            <p class="subtitle">Enter your username to continue your adventure</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="e.g. AlexTheWizard" required autofocus>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Enter the Quest →</button>
+            </form>
+
+            <p style="margin-top: 1.5rem; color: var(--text-dim); font-size: 0.8rem;">
+                No password needed for MVP. Just pick a username!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            if (!username) return;
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    localStorage.setItem('username', data.user.username);
+                    localStorage.setItem('xp', data.user.xp);
+                    localStorage.setItem('level', data.user.level);
+                    localStorage.setItem('badges', JSON.stringify(data.user.badges));
+                    window.location.href = 'dashboard.html';
+                }
+            } catch {
+                localStorage.setItem('username', username);
+                localStorage.setItem('xp', localStorage.getItem('xp') || '0');
+                localStorage.setItem('level', '1');
+                localStorage.setItem('badges', localStorage.getItem('badges') || '[]');
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

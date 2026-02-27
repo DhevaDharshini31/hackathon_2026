@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | LearnQuest</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-header {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--surface), var(--background));
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .badge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .badge-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--surface-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 2px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .badge-item.earned .badge-icon {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+            color: var(--primary-light);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="index.html" class="logo">LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="school.html">School</a></li>
+            <li><a href="coding.html">Coding</a></li>
+            <li><a href="exams.html">Exams</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+        </ul>
+        <div class="user-actions">
+            <a href="#" class="btn btn-outline" style="padding: 0.5rem 1rem;">Settings</a>
+        </div>
+    </nav>
+
+    <main style="margin-top: var(--header-height);">
+        <div class="container">
+            <div class="glass-card profile-header" style="margin-top: 2rem; border-radius: 30px;">
+                <div style="position: relative;">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Profile"
+                        style="width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--primary);">
+                    <div
+                        style="position: absolute; bottom: 0; right: 0; background: var(--secondary); padding: 0.5rem; border-radius: 50%; border: 2px solid var(--surface);">
+                        <i class="fas fa-edit" style="font-size: 0.75rem;"></i>
+                    </div>
+                </div>
+                <div style="flex-grow: 1;">
+                    <h1 style="font-size: 3rem; margin-bottom: 0.5rem;">Felix <span
+                            style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">#49201</span></h1>
+                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                        <span class="btn-primary"
+                            style="padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.875rem;">Master
+                            Coder</span>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted);">
+                            <i class="fas fa-map-marker-alt"></i> Chennai, India
+                        </div>
+                    </div>
+                    <div class="stats-summary">
+                        <div class="glass-card" style="padding: 1rem; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 800;">2,450</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">TOTAL XP</div>
+                        </div>
+                        <div class="glass-card" style="padding: 1rem; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 800;">12</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">STREAK</div>
+                        </div>
+                        <div class="glass-card" style="padding: 1rem; text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 800;">14</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">BADGES</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-top: 3rem;">
+                <section>
+                    <h2 style="margin-bottom: 1.5rem;">Earned <span style="color: var(--secondary);">Badges</span></h2>
+                    <div class="glass-card" style="padding: 2rem;">
+                        <div class="badge-grid">
+                            <div class="badge-item earned">
+                                <div class="badge-icon"><i class="fas fa-fire"></i></div>
+                                <span style="font-size: 0.75rem;">7 Day Streak</span>
+                            </div>
+                            <div class="badge-item earned">
+                                <div class="badge-icon"><i class="fas fa-code"></i></div>
+                                <span style="font-size: 0.75rem;">Bug Slayer</span>
+                            </div>
+                            <div class="badge-item">
+                                <div class="badge-icon"><i class="fas fa-brain"></i></div>
+                                <span style="font-size: 0.75rem;">Quiz King</span>
+                            </div>
+                            <div class="badge-item earned">
+                                <div class="badge-icon"><i class="fas fa-rocket"></i></div>
+                                <span style="font-size: 0.75rem;">Fast Learner</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 style="margin-bottom: 1.5rem;">Recent <span style="color: var(--primary-light);">Activity</span>
+                    </h2>
+                    <div class="glass-card" style="padding: 0;">
+                        <div
+                            style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4 style="color: var(--text);">Math Quest: Linear Equations</h4>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Completed 2 hours ago</span>
+                            </div>
+                            <span style="color: var(--success); font-weight: 700;">+50 XP</span>
+                        </div>
+                        <div
+                            style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4 style="color: var(--text);">Coding Boss: String Reverse</h4>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Failed 5 hours ago</span>
+                            </div>
+                            <span style="color: #ef4444; font-weight: 700;">-1 Heart</span>
+                        </div>
+                        <div
+                            style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4 style="color: var(--text);">Daily Login Bonus</h4>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Yesterday</span>
+                            </div>
+                            <span style="color: var(--accent); font-weight: 700;">+10 Coins</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

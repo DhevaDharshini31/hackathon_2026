@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Mode – LearnQuest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .game-tabs {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap
+        }
+
+        .game-tab {
+            padding: .6rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .8rem;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            background: 0 0;
+            color: var(--text-muted);
+            transition: all .2s;
+            font-family: inherit
+        }
+
+        .game-tab.active {
+            background: #d97706;
+            color: #fff;
+            border-color: #d97706
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: .75rem;
+            margin: 1.5rem 0
+        }
+
+        .mem-card {
+            aspect-ratio: 1;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            transition: all .3s;
+            user-select: none
+        }
+
+        .mem-card:hover {
+            border-color: var(--accent)
+        }
+
+        .mem-card.flipped {
+            background: rgba(245, 158, 11, .1);
+            border-color: var(--accent)
+        }
+
+        .mem-card.matched {
+            background: rgba(34, 197, 94, .1);
+            border-color: var(--success);
+            pointer-events: none
+        }
+
+        .mem-card .face {
+            display: none
+        }
+
+        .mem-card.flipped .face,
+        .mem-card.matched .face {
+            display: block
+        }
+
+        .mem-card .back {
+            font-size: 1.5rem
+        }
+
+        .mem-card.flipped .back,
+        .mem-card.matched .back {
+            display: none
+        }
+
+        .rapid-counter {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 1rem 0
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🎮 LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="school.html">School</a></li>
+            <li><a href="coding.html">Coding</a></li>
+            <li><a href="exam.html" class="active">Exams</a></li>
+        </ul>
+    </nav>
+    <div class="page">
+        <div class="container" style="max-width:800px">
+            <div class="quiz-header">
+                <div
+                    style="display:inline-block;padding:.3rem .8rem;border-radius:999px;background:rgba(245,158,11,.1);color:var(--accent);font-weight:700;font-size:.75rem;margin-bottom:.5rem">
+                    ⚔️ EXAM MODE</div>
+                <h1>Aspirant Arena</h1>
+                <p>Choose a game mode to train for competitive exams!</p>
+            </div>
+            <div class="game-tabs">
+                <button class="game-tab active" onclick="sw('timed')">⏱️ Timed Quiz</button>
+                <button class="game-tab" onclick="sw('memory')">🧠 Memory Match</button>
+                <button class="game-tab" onclick="sw('rapid')">🔥 Rapid Fire</button>
+            </div>
+
+            <!-- GAME 1: Timed Quiz -->
+            <div id="game-timed">
+                <div id="aiLoader" class="glass"
+                    style="padding:2rem;border-radius:1.5rem;text-align:center;margin-bottom:1.5rem">
+                    <div style="font-size:2rem;margin-bottom:.5rem">🤖</div>
+                    <p style="font-weight:700;color:var(--accent)">AI is generating GK questions...</p>
+                    <p style="font-size:.8rem;color:var(--text-dim);margin-top:.5rem">Powered by Groq LLaMA</p>
+                </div>
+                <div id="tC"></div>
+                <div id="tR" class="hidden">
+                    <div class="results-card glass">
+                        <div class="result-emoji" id="tE">🎉</div>
+                        <h2 id="tT">Battle Complete!</h2>
+                        <p class="score-text" id="tST"></p>
+                        <div class="xp-earned" id="tX">⚡ +0 XP</div>
+                        <div id="tBd"></div>
+                        <div class="results-buttons"><a href="exam.html" class="btn btn-outline">Again</a><a
+                                href="dashboard.html" class="btn btn-primary">Dashboard →</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 2: Memory Match -->
+            <div id="game-memory" class="hidden">
+                <div class="glass" style="padding:2rem;border-radius:1.5rem;text-align:center">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:1rem">
+                        <h3 style="font-weight:800">🧠 Match GK Pairs!</h3><span
+                            style="font-weight:800;color:var(--accent)" id="mMoves">Moves: 0</span>
+                    </div>
+                    <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Match the question to its
+                        answer!</p>
+                    <div class="cards-grid" id="mGrid"></div>
+                </div>
+                <div id="mR" class="hidden" style="margin-top:1.5rem">
+                    <div class="results-card glass">
+                        <div class="result-emoji">🧠</div>
+                        <h2>Memory Master!</h2>
+                        <p class="score-text" id="mRT"></p>
+                        <div class="xp-earned" id="mX">⚡ +0 XP</div>
+                        <div id="mBd"></div>
+                        <div class="results-buttons"><a href="exam.html" class="btn btn-outline">Again</a><a
+                                href="dashboard.html" class="btn btn-primary">Dashboard →</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 3: Rapid Fire -->
+            <div id="game-rapid" class="hidden">
+                <div class="glass" style="padding:2rem;border-radius:1.5rem;text-align:center" id="rapidCard">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:1rem"><span
+                            style="font-weight:800;color:var(--success)" id="rScore">✅ 0</span><span
+                            style="font-weight:800;color:var(--danger)" id="rWrong">❌ 0</span><span
+                            style="font-weight:800;color:var(--accent)" id="rTimer">⏱ 60s</span></div>
+                    <div class="rapid-counter" id="rQ">Ready?</div>
+                    <div class="options-grid" id="rOpts" style="margin-top:1rem"></div>
+                    <button class="btn btn-amber" style="margin-top:1.5rem" id="rStart" onclick="startRapid()">Start
+                        Rapid Fire 🔥</button>
+                </div>
+                <div id="rR" class="hidden" style="margin-top:1.5rem">
+                    <div class="results-card glass">
+                        <div class="result-emoji">🔥</div>
+                        <h2>Fire Round Over!</h2>
+                        <p class="score-text" id="rRT"></p>
+                        <div class="xp-earned" id="rX">⚡ +0 XP</div>
+                        <div id="rBd"></div>
+                        <div class="results-buttons"><a href="exam.html" class="btn btn-outline">Again</a><a
+                                href="dashboard.html" class="btn btn-primary">Dashboard →</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">© 2026 LearnQuest</footer>
+
+    <script>
+        function sw(g) { document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active')); event.target.classList.add('active');['timed', 'memory', 'rapid'].forEach(x => document.getElementById('game-' + x).classList.add('hidden')); document.getElementById('game-' + g).classList.remove('hidden') }
+        function xp(v, b) { const t = parseInt(localStorage.getItem('xp') || '0') + v; localStorage.setItem('xp', t); localStorage.setItem('level', Math.floor(t / 50) + 1); const u = localStorage.getItem('username'); if (u) fetch('/update-xp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, xp: v, badge: b }) }).catch(() => { }); if (b) { const bs = JSON.parse(localStorage.getItem('badges') || '[]'); if (!bs.includes(b)) { bs.push(b); localStorage.setItem('badges', JSON.stringify(bs)) } } }
+
+        // TIMED QUIZ (AI-Powered)
+        const fallbackTQ = [{ q: 'Who wrote the Indian Constitution?', options: ['Nehru', 'Gandhi', 'Ambedkar', 'Patel'], answer: 'Ambedkar' }, { q: 'Red Planet?', options: ['Venus', 'Mars', 'Jupiter', 'Saturn'], answer: 'Mars' }, { q: 'Capital of Australia?', options: ['Sydney', 'Melbourne', 'Canberra', 'Perth'], answer: 'Canberra' }, { q: 'Chemical formula of water?', options: ['CO2', 'H2O', 'NaCl', 'O2'], answer: 'H2O' }, { q: '120 km in 2 hours = ?', options: ['50 km/h', '55 km/h', '60 km/h', '65 km/h'], answer: '60 km/h' }];
+        let tq = [], ti = 0, ts = 0, tc = 0, tt, tl = 30;
+        async function initExamQuiz() {
+            try {
+                const res = await fetch('/api/generate-questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category: 'exam', count: 5, difficulty: 'medium' }) });
+                const data = await res.json();
+                tq = (data.questions && data.questions.length > 0) ? data.questions : fallbackTQ;
+            } catch { tq = fallbackTQ; }
+            document.getElementById('aiLoader').classList.add('hidden');
+            rT();
+        }
+        function rT() { if (ti >= tq.length) { endT(); return } tl = 30; const q = tq[ti]; document.getElementById('tC').innerHTML = `<div class="timer-bar"><span class="timer-text" id="ttx">⏱ ${tl}s</span><div class="timer-track"><div class="timer-fill" id="ttf" style="width:100%"></div></div></div><div class="quiz-card glass"><div class="question-number">Q${ti + 1}/${tq.length}</div><div class="question-text">${q.q}</div><div class="options-grid">${q.options.map(o => `<button class="option-btn" onclick="tA(this)">${o}</button>`).join('')}</div></div>`; startTT() }
+        function startTT() { clearInterval(tt); tt = setInterval(() => { tl--; const e = document.getElementById('ttx'), f = document.getElementById('ttf'); if (e) e.textContent = `⏱ ${tl}s`; if (f) f.style.width = (tl / 30 * 100) + '%'; if (tl <= 0) { clearInterval(tt); ts -= 2; ti++; setTimeout(rT, 500) } }, 1000) }
+        function tA(btn) { clearInterval(tt); const s = btn.textContent; const bs = document.querySelectorAll('#tC .option-btn'); bs.forEach(b => { b.classList.add('disabled'); if (b.textContent === tq[ti].answer) b.classList.add('correct') }); if (s === tq[ti].answer) { btn.classList.add('correct'); ts += 10; tc++ } else { btn.classList.add('wrong'); ts -= 2 } ti++; setTimeout(rT, 800) }
+        function endT() { clearInterval(tt); const v = Math.max(ts, 0); const pct = (tc / tq.length) * 100; xp(v, pct >= 60 ? 'Exam Warrior' : null); document.getElementById('tC').classList.add('hidden'); document.getElementById('tR').classList.remove('hidden'); document.getElementById('tST').textContent = `Score: ${ts} (${tc}/${tq.length})`; document.getElementById('tX').textContent = `⚡ +${v} XP`; document.getElementById('tE').textContent = pct >= 60 ? '🏆' : '💪'; document.getElementById('tT').textContent = pct >= 60 ? 'Arena Champion!' : 'Keep Studying!'; if (pct >= 60) document.getElementById('tBd').innerHTML = '<div class="badge-unlock">🏅 Exam Warrior!</div>' }
+        initExamQuiz();
+
+        // MEMORY MATCH
+        const mPairs = [{ q: '🇮🇳', a: 'India' }, { q: '🇯🇵', a: 'Japan' }, { q: '🇧🇷', a: 'Brazil' }, { q: '🇫🇷', a: 'France' }];
+        let mCards = [], mFlipped = [], mMatched = 0, mMoves = 0, mLocked = false;
+        function initMem() {
+            mCards = []; mPairs.forEach((p, i) => { mCards.push({ id: i * 2, pair: i, text: p.q, type: 'q' }); mCards.push({ id: i * 2 + 1, pair: i, text: p.a, type: 'a' }) }); for (let i = mCards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[mCards[i], mCards[j]] = [mCards[j], mCards[i]] }
+            document.getElementById('mGrid').innerHTML = mCards.map(c => `<div class="mem-card" onclick="flipCard(${c.id})" id="mc${c.id}"><span class="back">❓</span><span class="face">${c.text}</span></div>`).join('')
+        }
+        function flipCard(id) { if (mLocked) return; const el = document.getElementById('mc' + id); if (el.classList.contains('flipped') || el.classList.contains('matched')) return; el.classList.add('flipped'); mFlipped.push(id); if (mFlipped.length === 2) { mMoves++; document.getElementById('mMoves').textContent = `Moves: ${mMoves}`; mLocked = true; const c1 = mCards.find(c => c.id === mFlipped[0]), c2 = mCards.find(c => c.id === mFlipped[1]); if (c1.pair === c2.pair && c1.id !== c2.id) { document.getElementById('mc' + c1.id).classList.add('matched'); document.getElementById('mc' + c2.id).classList.add('matched'); mMatched++; mFlipped = []; mLocked = false; if (mMatched === mPairs.length) setTimeout(endMem, 500) } else { setTimeout(() => { document.getElementById('mc' + mFlipped[0]).classList.remove('flipped'); document.getElementById('mc' + mFlipped[1]).classList.remove('flipped'); mFlipped = []; mLocked = false }, 800) } } }
+        function endMem() { const v = Math.max(40 - mMoves, 10); xp(v, mMoves <= 10 ? 'Memory Master' : null); document.getElementById('mR').classList.remove('hidden'); document.getElementById('mRT').textContent = `Matched all pairs in ${mMoves} moves!`; document.getElementById('mX').textContent = `⚡ +${v} XP`; if (mMoves <= 10) document.getElementById('mBd').innerHTML = '<div class="badge-unlock">🏅 Memory Master!</div>' }
+        initMem();
+
+        // RAPID FIRE
+        const rq = [{ q: 'Largest ocean?', a: 'Pacific' }, { q: 'Fastest land animal?', a: 'Cheetah' }, { q: 'Hardest natural substance?', a: 'Diamond' }, { q: 'Smallest continent?', a: 'Australia' }, { q: 'Currency of Japan?', a: 'Yen' }, { q: 'Largest bone in body?', a: 'Femur' }, { q: 'Boiling point of water?', a: '100°C' }, { q: 'Planet closest to Sun?', a: 'Mercury' }, { q: 'Number of continents?', a: '7' }, { q: 'Inventor of telephone?', a: 'Bell' }];
+        let ri = 0, rs = 0, rw = 0, rSec = 60, rInt, rActive = false;
+        function startRapid() { rActive = true; ri = 0; rs = 0; rw = 0; rSec = 60; document.getElementById('rStart').classList.add('hidden'); document.getElementById('rR').classList.add('hidden'); document.getElementById('rScore').textContent = '✅ 0'; document.getElementById('rWrong').textContent = '❌ 0'; showRapidQ(); rInt = setInterval(() => { rSec--; document.getElementById('rTimer').textContent = `⏱ ${rSec}s`; if (rSec <= 0) { clearInterval(rInt); endRapid() } }, 1000) }
+        function showRapidQ() { if (ri >= rq.length || !rActive) { endRapid(); return } const q = rq[ri]; const wrong = [...rq.filter(x => x.a !== q.a)].sort(() => Math.random() - .5).slice(0, 1).map(x => x.a); const opts = [q.a, ...wrong].sort(() => Math.random() - .5); document.getElementById('rQ').textContent = q.q; document.getElementById('rOpts').innerHTML = opts.map(o => `<button class="option-btn" onclick="rapidAns('${o}',this)">${o}</button>`).join('') }
+        function rapidAns(s, btn) { const q = rq[ri]; const bs = document.querySelectorAll('#rOpts .option-btn'); bs.forEach(b => b.classList.add('disabled')); if (s === q.a) { btn.classList.add('correct'); rs++; document.getElementById('rScore').textContent = `✅ ${rs}` } else { btn.classList.add('wrong'); rw++; document.getElementById('rWrong').textContent = `❌ ${rw}` } ri++; setTimeout(showRapidQ, 400) }
+        function endRapid() { rActive = false; clearInterval(rInt); const v = rs * 10; xp(v, rs >= 7 ? 'Rapid Scholar' : null); document.getElementById('rR').classList.remove('hidden'); document.getElementById('rRT').textContent = `${rs} correct, ${rw} wrong in ${60 - rSec}s!`; document.getElementById('rX').textContent = `⚡ +${v} XP`; document.getElementById('rStart').classList.remove('hidden'); document.getElementById('rStart').textContent = 'Play Again 🔥'; if (rs >= 7) document.getElementById('rBd').innerHTML = '<div class="badge-unlock">🏅 Rapid Scholar!</div>' }
+    </script>
+</body>
+
+</html>

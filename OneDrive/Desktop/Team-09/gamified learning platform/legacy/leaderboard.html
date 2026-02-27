@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Leaderboard | LearnQuest</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.75rem;
+        }
+
+        .leaderboard-row {
+            transition: transform 0.2s ease;
+        }
+
+        .leaderboard-row:hover {
+            transform: scale(1.01);
+        }
+
+        .rank-cell {
+            width: 60px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            text-align: center;
+        }
+
+        .player-cell {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .xp-cell {
+            text-align: right;
+            padding-right: 2rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-light);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="index.html" class="logo">LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="school.html">School</a></li>
+            <li><a href="coding.html">Coding</a></li>
+            <li><a href="exams.html">Exams</a></li>
+            <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+        </ul>
+        <div class="user-actions">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar"
+                style="width: 32px; height: 32px; border-radius: 50%;">
+        </div>
+    </nav>
+
+    <main style="margin-top: var(--header-height); padding: 40px 0;">
+        <div class="container" style="max-width: 900px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+                <div>
+                    <h1>National <span style="color: var(--primary-light);">Rankings</span></h1>
+                    <p style="color: var(--text-muted);">Top players in the India region.</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="filter-btn active">National</button>
+                    <button class="filter-btn">Global</button>
+                    <button class="filter-btn">Friends</button>
+                </div>
+            </div>
+
+            <div class="glass-card" style="padding: 1.5rem;">
+                <table class="leaderboard-table">
+                    <tr class="leaderboard-row glass"
+                        style="background: rgba(99,102,241,0.1); border: 2px solid var(--primary);">
+                        <td class="rank-cell">1</td>
+                        <td class="player-cell">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex"
+                                style="width: 40px; height: 40px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 700;">CodeMaster_X</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">LVL 45 • Hyderabad</div>
+                            </div>
+                        </td>
+                        <td class="xp-cell">124,500 XP</td>
+                    </tr>
+                    <!-- More rows -->
+                    <tr class="leaderboard-row">
+                        <td class="rank-cell">2</td>
+                        <td class="player-cell">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Zoe"
+                                style="width: 40px; height: 40px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 700;">Zoe_Learns</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">LVL 42 • Bangalore</div>
+                            </div>
+                        </td>
+                        <td class="xp-cell">118,200 XP</td>
+                    </tr>
+                    <tr class="leaderboard-row">
+                        <td class="rank-cell">3</td>
+                        <td class="player-cell">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rahul"
+                                style="width: 40px; height: 40px; border-radius: 50%;">
+                            <div>
+                                <div style="font-weight: 700;">Rahul_King</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">LVL 41 • Delhi</div>
+                            </div>
+                        </td>
+                        <td class="xp-cell">115,000 XP</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- User's Position Sticky -->
+            <div class="glass"
+                style="margin-top: 2rem; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--primary-light);">
+                <div style="display: flex; align-items: center; gap: 1.5rem;">
+                    <span style="font-weight: 800; font-size: 1.25rem;">42</span>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
+                            style="width: 32px; height: 32px; border-radius: 50%;">
+                        <span style="font-weight: 600;">Felix (You)</span>
+                    </div>
+                </div>
+                <div style="color: var(--primary-light); font-weight: 700;">2,450 XP</div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

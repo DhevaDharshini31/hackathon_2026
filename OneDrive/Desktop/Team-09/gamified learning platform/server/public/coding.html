@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Mode – LearnQuest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .game-tabs {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap
+        }
+
+        .game-tab {
+            padding: .6rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .8rem;
+            cursor: pointer;
+            border: 1.5px solid var(--border);
+            background: 0 0;
+            color: var(--text-muted);
+            transition: all .2s;
+            font-family: inherit
+        }
+
+        .game-tab.active {
+            background: var(--secondary);
+            color: #fff;
+            border-color: var(--secondary)
+        }
+
+        .code-block {
+            background: #0a0f1a;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: .9rem;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem
+        }
+
+        .code-line {
+            display: flex;
+            gap: 1rem;
+            padding: .3rem 0
+        }
+
+        .code-line .line-num {
+            color: var(--text-dim);
+            min-width: 24px;
+            text-align: right
+        }
+
+        .code-line .line-code {
+            color: #e2e8f0;
+            flex: 1
+        }
+
+        .bug {
+            background: rgba(239, 68, 68, .15);
+            border-bottom: 2px wavy #ef4444;
+            padding: 0 4px;
+            cursor: pointer;
+            border-radius: 3px
+        }
+
+        .bug:hover {
+            background: rgba(239, 68, 68, .3)
+        }
+
+        .bug.found {
+            background: rgba(34, 197, 94, .15);
+            border-bottom: 2px solid #22c55e;
+            color: #86efac;
+            text-decoration: line-through
+        }
+
+        .output-code {
+            background: #0a0f1a;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: .95rem;
+            color: #e2e8f0;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            line-height: 1.8
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🎮 LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="school.html">School</a></li>
+            <li><a href="coding.html" class="active">Coding</a></li>
+            <li><a href="exam.html">Exams</a></li>
+        </ul>
+    </nav>
+    <div class="page">
+        <div class="container" style="max-width:800px;">
+            <div class="quiz-header">
+                <div
+                    style="display:inline-block;padding:.3rem .8rem;border-radius:999px;background:rgba(168,85,247,.1);color:var(--secondary);font-weight:700;font-size:.75rem;margin-bottom:.5rem">
+                    🚀 CODING MODE</div>
+                <h1>JavaScript Galaxy</h1>
+                <p>Choose a game mode and conquer coding challenges!</p>
+            </div>
+            <div class="game-tabs">
+                <button class="game-tab active" onclick="sw('quiz')">📝 Quiz</button>
+                <button class="game-tab" onclick="sw('bugs')">🐛 Bug Squasher</button>
+                <button class="game-tab" onclick="sw('predict')">🔮 Output Predictor</button>
+            </div>
+
+            <div id="game-quiz">
+                <div id="aiLoader" class="glass"
+                    style="padding:2rem;border-radius:1.5rem;text-align:center;margin-bottom:1.5rem">
+                    <div style="font-size:2rem;margin-bottom:.5rem">🤖</div>
+                    <p style="font-weight:700;color:var(--secondary)">AI is generating coding challenges...</p>
+                    <p style="font-size:.8rem;color:var(--text-dim);margin-top:.5rem">Powered by Groq LLaMA</p>
+                </div>
+                <div id="qC"></div>
+                <div id="qR" class="hidden">
+                    <div class="results-card glass">
+                        <div class="result-emoji" id="qE">🎉</div>
+                        <h2 id="qT">Victory!</h2>
+                        <p class="score-text" id="qS"></p>
+                        <div class="xp-earned" id="qX">⚡ +0 XP</div>
+                        <div id="qB"></div>
+                        <div class="results-buttons"><a href="coding.html" class="btn btn-outline">Again</a><a
+                                href="dashboard.html" class="btn btn-primary">Dashboard →</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-bugs" class="hidden">
+                <div class="glass" style="padding:2rem;border-radius:1.5rem">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                        <h3 style="font-weight:800">🐛 Find the Bugs!</h3><span
+                            style="font-weight:800;color:var(--secondary)" id="bS">0/0</span>
+                    </div>
+                    <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Click on buggy code to squash
+                        it!</p>
+                    <div id="bC"></div>
+                </div>
+                <div id="bR" class="hidden" style="margin-top:1.5rem">
+                    <div class="results-card glass">
+                        <div class="result-emoji">🐛</div>
+                        <h2>Bugs Squashed!</h2>
+                        <p class="score-text" id="bRT"></p>
+                        <div class="xp-earned" id="bX">⚡ +0 XP</div>
+                        <div id="bBd"></div>
+                        <div class="results-buttons"><a href="coding.html" class="btn btn-outline">Again</a><a
+                                href="dashboard.html" class="btn btn-primary">Dashboard →</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-predict" class="hidden">
+                <div id="pC"></div>
+                <div id="pR" class="hidden">
+                    <div class="results-card glass">
+                        <div class="result-emoji" id="pE">🔮</div>
+                        <h2 id="pT">Mind Reader!</h2>
+                        <p class="score-text" id="pST"></p>
+                        <div class="xp-earned" id="pX">⚡ +0 XP</div>
+                        <div class="results-buttons"><a href="coding.html" class="btn btn-outline">Again</a><a
+                                href="dashboard.html" class="btn btn-primary">Dashboard →</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">© 2026 LearnQuest</footer>
+
+    <script>
+        function sw(g) { document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active')); event.target.classList.add('active');['quiz', 'bugs', 'predict'].forEach(x => document.getElementById('game-' + x).classList.add('hidden')); document.getElementById('game-' + g).classList.remove('hidden') }
+        function xp(v, b) { const t = parseInt(localStorage.getItem('xp') || '0') + v; localStorage.setItem('xp', t); localStorage.setItem('level', Math.floor(t / 50) + 1); const u = localStorage.getItem('username'); if (u) fetch('/update-xp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, xp: v, badge: b }) }).catch(() => { }); if (b) { const bs = JSON.parse(localStorage.getItem('badges') || '[]'); if (!bs.includes(b)) { bs.push(b); localStorage.setItem('badges', JSON.stringify(bs)) } } }
+
+        // QUIZ (AI-Powered)
+        const fallbackQQ = [{ q: 'Which keyword declares a constant?', options: ['var', 'let', 'const', 'static'], answer: 'const' }, { q: 'typeof null returns?', options: ['"null"', '"undefined"', '"object"', '"boolean"'], answer: '"object"' }, { q: 'Add to end of array?', options: ['.shift()', '.push()', '.pop()', '.unshift()'], answer: '.push()' }, { q: '2 + "2" = ?', options: ['4', '"22"', 'NaN', 'Error'], answer: '"22"' }, { q: 'Runs at least once?', options: ['for', 'while', 'do...while', 'for...in'], answer: 'do...while' }];
+        let qq = [], qs = 0, qa = 0;
+        async function initCodingQuiz() {
+            try {
+                const res = await fetch('/api/generate-questions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category: 'coding', count: 5, difficulty: 'medium' }) });
+                const data = await res.json();
+                qq = (data.questions && data.questions.length > 0) ? data.questions : fallbackQQ;
+            } catch { qq = fallbackQQ; }
+            document.getElementById('aiLoader').classList.add('hidden');
+            document.getElementById('qC').innerHTML = qq.map((q, i) => `<div class="quiz-card glass" id="qc${i}"><div class="question-number">Q${i + 1}/${qq.length}</div><div class="question-text">${q.q}</div><div class="options-grid">${q.options.map(o => `<button class="option-btn" onclick="qA(${i},this)">${o}</button>`).join('')}</div></div>`).join('');
+        }
+        function qA(i, btn) { const bs = document.getElementById('qc' + i).querySelectorAll('.option-btn'); bs.forEach(b => { b.classList.add('disabled'); if (b.textContent === qq[i].answer) b.classList.add('correct') }); if (btn.textContent === qq[i].answer) { btn.classList.add('correct'); qs++ } else btn.classList.add('wrong'); qa++; if (qa === qq.length) setTimeout(() => { const v = qs * 15 + (qs === 5 ? 20 : 0); xp(v, qs === 5 ? 'Code Master' : null); document.getElementById('qC').classList.add('hidden'); document.getElementById('qR').classList.remove('hidden'); document.getElementById('qS').textContent = `Score: ${qs}/${qq.length}`; document.getElementById('qX').textContent = `⚡ +${v} XP`; document.getElementById('qE').textContent = qs >= 4 ? '🏆' : '💪'; document.getElementById('qT').textContent = qs >= 4 ? 'Excellent!' : 'Keep Going!'; if (qs === 5) document.getElementById('qB').innerHTML = '<div class="badge-unlock">🏅 Code Master!</div>' }, 800) }
+        initCodingQuiz();
+
+        // BUG SQUASHER
+        const bugs = [{ lines: [{ n: 1, c: '<span style="color:#c084fc">function</span> greet(name) {' }, { n: 2, c: '  <span style="color:#c084fc">let</span> msg = <span style="color:#86efac">"Hello, "</span> + <span class="bug" data-id="1">naem</span>;' }, { n: 3, c: '  console.<span class="bug" data-id="2">lgo</span>(msg);' }, { n: 4, c: '  <span style="color:#c084fc">return</span> msg;' }, { n: 5, c: '}' }] }, { lines: [{ n: 1, c: '<span style="color:#c084fc">const</span> arr = [1,2,3];' }, { n: 2, c: 'arr.<span class="bug" data-id="3">forEcah</span>((n) => {' }, { n: 3, c: '  console.log(n <span class="bug" data-id="4">** </span>2);' }, { n: 4, c: '});' }] }];
+        let bf = 0, bt = 4;
+        document.getElementById('bS').textContent = `${bf}/${bt}`;
+        document.getElementById('bC').innerHTML = bugs.map((ch, ci) => `<div class="code-block"><div style="font-size:.7rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;margin-bottom:.5rem">Challenge ${ci + 1}</div>${ch.lines.map(l => `<div class="code-line"><span class="line-num">${l.n}</span><span class="line-code">${l.c}</span></div>`).join('')}</div>`).join('');
+        document.querySelectorAll('.bug').forEach(el => { el.addEventListener('click', () => { if (!el.classList.contains('found')) { el.classList.add('found'); bf++; document.getElementById('bS').textContent = `${bf}/${bt}`; if (bf === bt) setTimeout(() => { const v = bf * 15; xp(v, 'Bug Hunter'); document.getElementById('bR').classList.remove('hidden'); document.getElementById('bRT').textContent = `All ${bt} bugs found!`; document.getElementById('bX').textContent = `⚡ +${v} XP`; document.getElementById('bBd').innerHTML = '<div class="badge-unlock">🏅 Bug Hunter!</div>' }, 500) } }) });
+
+        // OUTPUT PREDICTOR
+        const pq = [{ c: 'console.log(typeof []);', o: ['"array"', '"object"', '"list"', '"undefined"'], a: '"object"' }, { c: 'console.log(1 + "1");', o: ['2', '"11"', 'NaN', 'Error'], a: '"11"' }, { c: 'console.log(0 == false);', o: ['true', 'false', 'undefined', 'Error'], a: 'true' }, { c: 'console.log([1,2,3].length);', o: ['2', '3', '4', 'undefined'], a: '3' }, { c: 'let x=10; console.log(x++);', o: ['10', '11', 'undefined', 'NaN'], a: '10' }];
+        let pi = 0, ps = 0;
+        function rP() {
+            if (pi >= pq.length) { const v = ps * 15; xp(v, ps >= 4 ? 'Mind Reader' : null); document.getElementById('pC').classList.add('hidden'); document.getElementById('pR').classList.remove('hidden'); document.getElementById('pST').textContent = `Predicted ${ps}/${pq.length}`; document.getElementById('pX').textContent = `⚡ +${v} XP`; document.getElementById('pE').textContent = ps >= 4 ? '🏆' : '🔮'; return }
+            const q = pq[pi]; document.getElementById('pC').innerHTML = `<div class="glass" style="padding:2rem;border-radius:1.5rem"><div class="question-number">Challenge ${pi + 1}/${pq.length}</div><h3 style="font-weight:800;margin:1rem 0">What does this output? 🔮</h3><div class="output-code"><pre style="margin:0">${q.c}</pre></div><div class="options-grid">${q.o.map(o => `<button class="option-btn" onclick="pA('${o.replace(/'/g, "\\'")}',this)">${o}</button>`).join('')}</div></div>`
+        }
+        function pA(s, btn) { const bs = document.querySelectorAll('#pC .option-btn'); bs.forEach(b => { b.classList.add('disabled'); if (b.textContent === pq[pi].a) b.classList.add('correct') }); if (s === pq[pi].a) { btn.classList.add('correct'); ps++ } else btn.classList.add('wrong'); pi++; setTimeout(rP, 800) }
+        rP();
+    </script>
+</body>
+
+</html>

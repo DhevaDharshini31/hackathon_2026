@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnQuest | Gamified Learning Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass">
+        <a href="index.html" class="logo">LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#school">School</a></li>
+            <li><a href="#coding">Coding</a></li>
+            <li><a href="#exams">Exams</a></li>
+            <li><a href="#leaderboard">Leaderboard</a></li>
+        </ul>
+        <div class="user-actions" style="display: flex; gap: 1rem; align-items: center;">
+            <a href="login.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Login</a>
+            <a href="profile.html" class="profile-pill" style="text-decoration: none; color: inherit;">
+                <i class="fas fa-bolt text-accent" style="color: var(--accent);"></i>
+                <div class="xp-info">
+                    <span style="font-size: 0.75rem; font-weight: 700;">LVL 12</span>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill"></div>
+                    </div>
+                </div>
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar"
+                    style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--primary);">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="margin-top: var(--header-height);">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section" style="padding: 100px 0 60px;">
+            <div class="container">
+                <div class="hero-content animate-fade-in" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <h1 style="font-size: 4rem; margin-bottom: 1.5rem; line-height: 1.1;">Master Any Subject with <span
+                            style="color: var(--primary-light);">Quests</span></h1>
+                    <p style="font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2.5rem;">Join 100,000+
+                        students in the ultimate learning adventure. Conquer coding challenges, ace school subjects, and
+                        crush competitive exams.</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <a href="#quests" class="btn btn-primary">Start Your Quest <i
+                                class="fas fa-arrow-right"></i></a>
+                        <a href="#how-it-works" class="btn btn-outline">Watch Trailer</a>
+                    </div>
+                </div>
+
+                <!-- Stats Preview -->
+                <div class="stats-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 5rem;">
+                    <div class="glass-card stat-card">
+                        <span class="stat-value">5.2k</span>
+                        <span class="stat-label">Daily XP</span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">Days Streak</span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-value">45</span>
+                        <span class="stat-label">Badges Earned</span>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <span class="stat-value">Top 10%</span>
+                        <span class="stat-label">Global Rank</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- World Categories -->
+        <section id="quests" style="padding: 80px 0;">
+            <div class="container text-center">
+                <h2 style="font-size: 2.5rem; margin-bottom: 3rem; text-align: center;">Choose Your <span
+                        style="color: var(--secondary);">Dimension</span></h2>
+                <div class="world-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <!-- School World -->
+                    <div class="glass-card" style="padding: 2rem; position: relative; overflow: hidden;">
+                        <div
+                            style="background: rgba(99, 102, 241, 0.1); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-graduation-cap"
+                                style="font-size: 1.5rem; color: var(--primary-light);"></i>
+                        </div>
+                        <h3>Math Kingdom</h3>
+                        <p style="color: var(--text-muted); margin: 1rem 0 1.5rem;">Venture into school subjects through
+                            immersive stories. Solve algebra dragons and geometry mazes.</p>
+                        <a href="school.html" class="btn btn-outline"
+                            style="width: 100%; justify-content: center;">Enter Portal</a>
+                    </div>
+
+                    <!-- Coding World -->
+                    <div class="glass-card" style="padding: 2rem;">
+                        <div
+                            style="background: rgba(168, 85, 247, 0.1); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-code" style="font-size: 1.5rem; color: var(--secondary);"></i>
+                        </div>
+                        <h3>Coding Galaxy</h3>
+                        <p style="color: var(--text-muted); margin: 1rem 0 1.5rem;">Real-time IDE challenges. Battle
+                            boss bugs, join inter-galactic hackathons, and learn Python/JS.</p>
+                        <a href="coding.html" class="btn btn-outline"
+                            style="width: 100%; justify-content: center;">Enter Portal</a>
+                    </div>
+
+                    <!-- Exam World -->
+                    <div class="glass-card" style="padding: 2rem;">
+                        <div
+                            style="background: rgba(245, 158, 11, 0.1); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-fire" style="font-size: 1.5rem; color: var(--accent);"></i>
+                        </div>
+                        <h3>Aspirant Arena</h3>
+                        <p style="color: var(--text-muted); margin: 1rem 0 1.5rem;">Conquer Government Exams. UPSC, SSC,
+                            and Banking quests with mock tests and daily GK scrolls.</p>
+                        <a href="exams.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Enter
+                            Portal</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 0; border-top: 1px solid var(--glass-border); margin-top: 4rem;">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+                <div>
+                    <a href="#" class="logo">LearnQuest</a>
+                    <p style="color: var(--text-muted); margin-top: 1rem;">Gamifying education for the next generation.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 2rem;">
+                    <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms</a>
+                    <a href="#" style="color: var(--text-muted); text-decoration: none;">Privacy</a>
+                    <a href="#" style="color: var(--text-muted); text-decoration: none;">Support</a>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <i class="fab fa-twitter" style="color: var(--text-muted); cursor: pointer;"></i>
+                    <i class="fab fa-discord" style="color: var(--text-muted); cursor: pointer;"></i>
+                    <i class="fab fa-github" style="color: var(--text-muted); cursor: pointer;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/wellness.js"></script>
+</body>
+
+</html>

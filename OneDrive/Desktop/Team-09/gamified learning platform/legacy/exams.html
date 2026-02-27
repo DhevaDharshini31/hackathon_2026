@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspirant Arena | LearnQuest</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .exam-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .timer-pnl {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .time-left {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        .subject-badge {
+            background: var(--surface-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--primary-light);
+        }
+
+        .question-card {
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="index.html" class="logo">LearnQuest</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="school.html">School</a></li>
+            <li><a href="coding.html">Coding</a></li>
+            <li><a href="exams.html" class="active">Exams</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+        </ul>
+        <div class="user-actions">
+            <div class="profile-pill">
+                <span style="font-size: 0.75rem;">SHIELD ACTIVE</span>
+                <i class="fas fa-shield-alt" style="color: #60a5fa;"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: var(--header-height); padding: 40px 0;">
+        <div class="container">
+            <div class="exam-grid">
+                <div class="exam-content">
+                    <div class="glass-card question-card">
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+                            <span class="subject-badge">GEOGRAPHY</span>
+                            <span style="color: var(--text-muted); font-size: 0.875rem;">Q 14 of 50</span>
+                        </div>
+                        <h2 style="font-size: 1.5rem; margin-bottom: 2rem;">Which of the following currents is a warm
+                            current in the Atlantic Ocean?</h2>
+                        <div style="display: grid; gap: 1rem;">
+                            <label class="glass-btn"
+                                style="padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); cursor: pointer; display: flex; align-items: center; gap: 1rem;">
+                                <input type="radio" name="q1"> <span>Benguela Current</span>
+                            </label>
+                            <label class="glass-btn"
+                                style="padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); cursor: pointer; display: flex; align-items: center; gap: 1rem;">
+                                <input type="radio" name="q1"> <span>Canary Current</span>
+                            </label>
+                            <label class="glass-btn active"
+                                style="padding: 1rem; border-radius: 12px; border: 2px solid var(--primary); cursor: pointer; display: flex; align-items: center; gap: 1rem; background: rgba(99,102,241,0.1);">
+                                <input type="radio" name="q1" checked> <span>Gulf Stream</span>
+                            </label>
+                            <label class="glass-btn"
+                                style="padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); cursor: pointer; display: flex; align-items: center; gap: 1rem;">
+                                <input type="radio" name="q1"> <span>Labrador Current</span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                            <button class="btn btn-outline">Previous</button>
+                            <button class="btn btn-primary">Save & Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-sidebar">
+                    <div class="glass-card timer-pnl">
+                        <p class="stat-label">Time Remaining</p>
+                        <div class="time-left">45:12</div>
+                        <div
+                            style="width: 100%; height: 4px; background: var(--surface-light); margin-top: 1rem; border-radius: 2px;">
+                            <div style="width: 40%; height: 100%; background: var(--accent);"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="margin-top: 1.5rem; padding: 1.5rem;">
+                        <h3>Syllabus Progress</h3>
+                        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.25rem;">
+                                    <span>History</span>
+                                    <span>80%</span>
+                                </div>
+                                <div
+                                    style="width: 100%; height: 6px; background: var(--surface-light); border-radius: 3px;">
+                                    <div style="width: 80%; height: 100%; background: var(--success);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.25rem;">
+                                    <span>Economy</span>
+                                    <span>35%</span>
+                                </div>
+                                <div
+                                    style="width: 100%; height: 6px; background: var(--surface-light); border-radius: 3px;">
+                                    <div style="width: 35%; height: 100%; background: var(--primary);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
